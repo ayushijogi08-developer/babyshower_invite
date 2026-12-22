@@ -61,7 +61,7 @@ function googleUrl(c: CalendarInfo): string {
 export default function EventsSection() {
   const { t } = useInvite();
   const e = t.events;
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLSpanElement | null>(null);
   const listRef = useRef<HTMLOListElement | null>(null);
   useScrollReveal(ref);
@@ -84,7 +84,8 @@ export default function EventsSection() {
   const whatsapp = `https://wa.me/${t.rsvp.phone}?text=${encodeURIComponent(t.rsvp.message)}`;
 
   return (
-    <section ref={ref} className="section wash-mint !justify-start">
+    <div ref={ref}>
+      <section className="section wash-mint">
       <Art src={ASSET.bgEvents} className={BG_CLASS} imgClassName={BG_IMG} />
 
       <div className="relative z-10 w-full max-w-[360px] text-center">
@@ -128,8 +129,14 @@ export default function EventsSection() {
             );
           })}
         </ol>
+      </div>
+    </section>
 
-        <div data-reveal className="paper-card mt-10 px-5 py-7" style={{ visibility: 'hidden' }}>
+    <section className="section wash-lilac">
+      <Art src={ASSET.bgEvents} className={BG_CLASS} imgClassName={BG_IMG} />
+      <div className="relative z-10 w-full max-w-[360px] text-center">
+
+        <div data-reveal className="paper-card px-5 py-7" style={{ visibility: 'hidden' }}>
           <h3 className="gold-text caps font-heading text-lg font-semibold">{e.venueTitle}</h3>
           <p className="mt-2 flex items-center justify-center gap-1.5 font-heading text-base font-semibold text-cocoa">
             <MapPin size={16} className="text-deepRose" aria-hidden="true" />
@@ -179,5 +186,6 @@ export default function EventsSection() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

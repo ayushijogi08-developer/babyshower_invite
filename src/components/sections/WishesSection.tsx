@@ -20,7 +20,7 @@ export default function WishesSection() {
     <section ref={ref} className="section wash-blush">
       <Art src={ASSET.bgWishes} className={BG_CLASS} imgClassName={BG_IMG} />
 
-      <div data-reveal className="paper-card relative z-10 w-full max-w-[340px] px-6 py-10 text-center" style={{ visibility: 'hidden' }}>
+      <div className="paper-card relative z-10 w-full max-w-[340px] px-6 py-10 text-center">
         <Art src={ASSET.bunnySit} className="mx-auto mb-1 aspect-square w-[34%]" fallback={<Heart className="mx-auto fill-rose text-deepRose" size={36} aria-hidden="true" />} />
         <h2 className="gold-text mt-3 font-heading text-2xl font-semibold leading-snug">{w.heading}</h2>
         <GoldDivider className="my-3" />

@@ -132,7 +132,8 @@ export default function RevealSection({ onShower, onSpark }: RevealProps) {
 
   const point = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top, rect };
+    const k = e.currentTarget.clientWidth / rect.width;
+    return { x: (e.clientX - rect.left) * k, y: (e.clientY - rect.top) * k, rect };
   };
 
   const scratch = (x: number, y: number) => {

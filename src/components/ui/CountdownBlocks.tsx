@@ -155,10 +155,10 @@ export function CountdownBlocks() {
       className="w-full flex items-center justify-center gap-2 sm:gap-3"
       aria-label="Countdown"
     >
-      <FlipBlock value={timeLeft.days} label={t.countdown.days} />
-      <FlipBlock value={timeLeft.hours} label={t.countdown.hours} />
-      <FlipBlock value={timeLeft.minutes} label={t.countdown.minutes} />
-      <FlipBlock value={timeLeft.seconds} label={t.countdown.seconds} isSeconds />
+      <FlipBlock value={timeLeft.days} label={t.reveal.labels.days} />
+      <FlipBlock value={timeLeft.hours} label={t.reveal.labels.hours} />
+      <FlipBlock value={timeLeft.minutes} label={t.reveal.labels.minutes} />
+      <FlipBlock value={timeLeft.seconds} label={t.reveal.labels.seconds} isSeconds />
     </div>
   );
 }

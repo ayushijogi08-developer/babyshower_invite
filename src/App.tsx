@@ -9,6 +9,7 @@ import { Preloader } from './components/sections/Preloader';
 import { ParticleCanvas, type ParticleHandle } from './components/ui/ParticleCanvas';
 import { AudioProvider, useAudio } from './context/AudioProvider';
 import { LanguageProvider } from './context/LanguageProvider';
+import { useFitSections } from './hooks/useFitSections';
 
 const ParentsSection = lazy(() => import('./components/sections/ParentsSection'));
 const FamilySection = lazy(() => import('./components/sections/FamilySection'));
@@ -19,6 +20,7 @@ const ClosingSection = lazy(() => import('./components/sections/ClosingSection')
 
 function InviteExperience() {
   const { startMusic } = useAudio();
+  useFitSections();
   const particles = useRef<ParticleHandle | null>(null);
   const [preloaded, setPreloaded] = useState(false);
   const [entered, setEntered] = useState(false);
